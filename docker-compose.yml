@@ -1,0 +1,50 @@
+version: "3.9"
+
+services:
+  xray-ai:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: xray_ai_diagnostics
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - model_cache:/root/.cache
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - PYTHONUNBUFFERED=1
+      - CUDA_VISIBLE_DEVICES=0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # CPU-only fallback (comment out the gpu service and use this if no GPU)
+  # xray-ai-cpu:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.cpu
+  #   container_name: xray_ai_diagnostics_cpu
+  #   ports:
+  #     - "8501:8501"
+  #   volumes:
+  #     - ./data:/app/data
+  #     - ./models:/app/models
+  #   environment:
+  #     - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+  #     - PYTHONUNBUFFERED=1
+  #   restart: unless-stopped
+
+volumes:
+  model_cache:

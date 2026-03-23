@@ -1,0 +1,52 @@
+[
+  {
+    "file": "normal_1.png",
+    "condition": "normal",
+    "label": "Normal Chest X-Ray"
+  },
+  {
+    "file": "normal_2.png",
+    "condition": "normal",
+    "label": "Normal Chest X-Ray"
+  },
+  {
+    "file": "pneumonia_1.png",
+    "condition": "pneumonia",
+    "label": "Pneumonia"
+  },
+  {
+    "file": "pneumonia_2.png",
+    "condition": "pneumonia",
+    "label": "Pneumonia"
+  },
+  {
+    "file": "pleural_effusion_1.png",
+    "condition": "pleural_effusion",
+    "label": "Pleural Effusion"
+  },
+  {
+    "file": "pleural_effusion_2.png",
+    "condition": "pleural_effusion",
+    "label": "Pleural Effusion"
+  },
+  {
+    "file": "cardiomegaly_1.png",
+    "condition": "cardiomegaly",
+    "label": "Cardiomegaly"
+  },
+  {
+    "file": "cardiomegaly_2.png",
+    "condition": "cardiomegaly",
+    "label": "Cardiomegaly"
+  },
+  {
+    "file": "pneumothorax_1.png",
+    "condition": "pneumothorax",
+    "label": "Pneumothorax"
+  },
+  {
+    "file": "pneumothorax_2.png",
+    "condition": "pneumothorax",
+    "label": "Pneumothorax"
+  }
+]
